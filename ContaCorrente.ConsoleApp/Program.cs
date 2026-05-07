@@ -1,7 +1,4 @@
-﻿//conta
-int id = 1;
-decimal saldo = 1200;
-decimal limiteDebito = 800;
+﻿using ContaCorrente.ConsoleApp.Entidades;
 
 while (true)
 {
@@ -25,33 +22,17 @@ while (true)
         Console.Write("Digite o valor do saque: R$ ");
         decimal valorSaque = Convert.ToDecimal(Console.ReadLine());
 
-        decimal limiteSaque = saldo + limiteDebito;
-        if (valorSaque > limiteSaque)
-        {
-            Console.WriteLine("Não foi possivel fazer o saque. O limite foi ultrapassado!");
-            Console.ReadLine();
-            continue;
-        }
-
-        saldo -= valorSaque;//      saldo = saldo - valorSaque
-
-        Console.WriteLine($"O saque de R$ {valorSaque} foi efetuado com sucesso.");
-        Console.ReadLine();
+        Conta.sacar(valorSaque);
     }
     else if (opcaoMenu == "2")
     {
         Console.Write("Digite o valor do depósito: R$ ");
         decimal valorDeposito = Convert.ToDecimal(Console.ReadLine());
 
-        saldo += valorDeposito;//      saldo = saldo + valorDeposite
-
-        Console.WriteLine($"O depósito de R$ {valorDeposito} foi efetuado com sucesso.");
-        Console.ReadLine();
-
+        Conta.depositar(valorDeposito);
     }
     else if (opcaoMenu == "3")
     {
-        Console.WriteLine($"O sanldo da conta é de: R$ {saldo}");
-        Console.ReadLine();
+        Conta.visualizarSaldo();
     }
 }
